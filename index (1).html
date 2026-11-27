@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Қоймадағы заттарды есепке алу</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Қойманы есепке алу жүйесі</h1>
+      <p>Тауар қалдығын бақылау, санын өзгерту және таусылған заттарды белгілеу</p>
+    </header>
+
+    <!-- 1-бөлім: Қысқаша статистика -->
+    <section class="stats-section" aria-label="Жалпы көрсеткіштер">
+      <div class="stat-card">
+        <span class="stat-label">Зат атаулары</span>
+        <strong id="totalItemsCount" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Жалпы бірлік саны</span>
+        <strong id="totalUnitsCount" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card stat-alert">
+        <span class="stat-label">Таусылған заттар (0)</span>
+        <strong id="outOfStockCount" class="stat-value">0</strong>
+      </div>
+    </section>
+
+    <!-- 2-бөлім: Жаңа зат қосу формасы және сүзгі -->
+    <section class="card form-section" aria-label="Жаңа зат қосу">
+      <h2>Жаңа зат қосу</h2>
+      <form id="itemForm" class="item-form">
+        <div class="form-group">
+          <label for="itemName">Заттың атауы</label>
+          <input
+            type="text"
+            id="itemName"
+            placeholder="Мысалы: А4 қағазы"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="itemCategory">Санаты</label>
+          <select id="itemCategory" required>
+            <option value="Кеңсе тауарлары">Кеңсе тауарлары</option>
+            <option value="Техника">Техника</option>
+            <option value="Құрал-сайман">Құрал-сайман</option>
+            <option value="Тұрмыстық заттар">Тұрмыстық заттар</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="itemQty">Саны</label>
+          <input
+            type="number"
+            id="itemQty"
+            min="0"
+            value="1"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Қосу</button>
+      </form>
+
+      <div class="filter-bar">
+        <label for="filterCategory">Санат бойынша сүзу:</label>
+        <select id="filterCategory">
+          <option value="all">Барлығы</option>
+          <option value="Кеңсе тауарлары">Кеңсе тауарлары</option>
+          <option value="Техника">Техника</option>
+          <option value="Құрал-сайман">Құрал-сайман</option>
+          <option value="Тұрмыстық заттар">Тұрмыстық заттар</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- 3-бөлім: Қойма кестесі -->
+    <section class="card table-section" aria-label="Қойма тізімі">
+      <h2>Қоймадағы заттар тізімі</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Атауы</th>
+              <th>Санаты</th>
+              <th>Саны</th>
+              <th>Күйі</th>
+              <th>Әрекеттер</th>
+            </tr>
+          </thead>
+          <tbody id="inventoryBody"></tbody>
+        </table>
+      </div>
+      <p id="emptyMessage" class="empty-message">Әзірге заттар тізімі бос.</p>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
